@@ -1,0 +1,556 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NEON ZONE | Gaming Hub</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+
+/* GENERAL SETTINGS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #080812;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+
+/* NAVBAR */
+
+.navbar {
+    background-color: #0c0c18;
+    padding: 20px 0;
+    border-bottom: 1px solid #24243d;
+}
+
+.navbar-brand {
+    font-size: 26px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.navbar-brand span,
+footer span {
+    color: #00f5ff;
+}
+
+.nav-link {
+    color: white;
+    margin-left: 20px;
+    transition: 0.3s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #00f5ff;
+}
+
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 550px;
+    display: flex;
+    align-items: center;
+
+    background:
+    linear-gradient(90deg, #080812 20%, rgba(8,8,18,0.65)),
+    url("https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1600");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    max-width: 650px;
+    padding: 80px 0;
+}
+
+.hero-tag {
+    color: #00f5ff;
+    letter-spacing: 4px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.hero h1 {
+    font-size: 65px;
+    font-weight: 900;
+    margin: 20px 0;
+}
+
+.hero h1 span,
+.section-heading h2 span,
+.about-section h2 span {
+    color: #e500ff;
+}
+
+.hero-description {
+    color: #c2c2d5;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.neon-btn {
+    background-color: #e500ff;
+    color: white;
+    padding: 13px 28px;
+    font-weight: bold;
+    border-radius: 3px;
+    transition: 0.3s;
+}
+
+.neon-btn:hover {
+    background-color: #00f5ff;
+    color: #080812;
+    box-shadow: 0 0 20px #00f5ff;
+}
+
+
+/* SECTION HEADING */
+
+.games-section,
+.categories-section {
+    padding: 80px 0;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading p {
+    color: #00f5ff;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+.section-heading h2 {
+    font-size: 38px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+
+/* GAME CARDS */
+
+.game-card {
+    background-color: #151525;
+    border: 1px solid #292940;
+    overflow: hidden;
+    transition: 0.3s;
+    height: 100%;
+}
+
+.game-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    transition: 0.4s;
+}
+
+.game-card:hover {
+    transform: translateY(-10px);
+    border-color: #e500ff;
+    box-shadow: 0 0 20px rgba(229, 0, 255, 0.25);
+}
+
+.game-card:hover img {
+    transform: scale(1.08);
+}
+
+.game-info {
+    padding: 22px;
+}
+
+.game-info h3 {
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.game-info p {
+    color: #aaaac0;
+    margin: 12px 0 20px;
+}
+
+.game-btn {
+    text-decoration: none;
+    color: #00f5ff;
+    border: 1px solid #00f5ff;
+    padding: 9px 18px;
+    display: inline-block;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.game-btn:hover {
+    background-color: #00f5ff;
+    color: #080812;
+}
+
+
+/* CATEGORIES */
+
+.categories-section {
+    background-color: #10101d;
+}
+
+.category-card {
+    background-color: #191929;
+    border: 1px solid #30304a;
+    text-align: center;
+    padding: 35px 10px;
+    transition: 0.3s;
+}
+
+.category-card:hover {
+    border-color: #00f5ff;
+    transform: translateY(-8px);
+    box-shadow: 0 0 15px rgba(0, 245, 255, 0.2);
+}
+
+.category-icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.category-card h4 {
+    font-size: 17px;
+    color: #00f5ff;
+}
+
+
+/* ABOUT SECTION */
+
+.about-section {
+    padding: 90px 0;
+}
+
+.about-section h2 {
+    font-size: 36px;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+.about-section p:not(.hero-tag) {
+    color: #aaaac0;
+    max-width: 650px;
+    line-height: 1.8;
+    margin: 0 auto 30px;
+}
+
+
+/* FOOTER */
+
+footer {
+    background-color: #0c0c18;
+    text-align: center;
+    padding: 35px 10px;
+    border-top: 1px solid #292940;
+}
+
+footer h3 {
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+footer p {
+    color: #aaaac0;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+footer .copyright {
+    border-top: 1px solid #292940;
+    padding-top: 20px;
+    margin-top: 25px;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    .hero h1 {
+        font-size: 45px;
+    }
+
+    .hero {
+        min-height: 480px;
+    }
+
+    .section-heading h2 {
+        font-size: 30px;
+    }
+
+    .about-section h2 {
+        font-size: 28px;
+    }
+
+}
+
+@media (max-width: 576px) {
+
+    .navbar .container {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .navbar-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-link {
+        margin: 0 8px;
+        font-size: 13px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .hero-content {
+        padding: 65px 10px;
+    }
+
+    .hero-tag {
+        letter-spacing: 2px;
+    }
+
+}
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+
+            <a class="navbar-brand" href="#">
+                NEON<span>ZONE</span>
+            </a>
+
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link active" href="#home">Home</a>
+                <a class="nav-link" href="#games">Explore</a>
+                <a class="nav-link" href="#categories">Categories</a>
+                <a class="nav-link" href="#about">About</a>
+            </div>
+
+        </div>
+    </nav>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+
+        <div class="container">
+            <div class="hero-content">
+
+                <p class="hero-tag">WELCOME TO THE FUTURE</p>
+
+                <h1>
+                    ENTER THE
+                    <span>GAMING</span>
+                    UNIVERSE
+                </h1>
+
+                <p class="hero-description">
+                    Discover new worlds, explore legendary games
+                    and experience the ultimate gaming universe.
+                </p>
+
+                <a href="#games" class="btn neon-btn">
+                    EXPLORE GAMES
+                </a>
+
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- FEATURED GAMES -->
+    <section class="games-section" id="games">
+
+        <div class="container">
+
+            <div class="section-heading">
+                <p>YOUR NEXT ADVENTURE STARTS HERE</p>
+                <h2>FEATURED <span>GAMES</span></h2>
+            </div>
+
+            <div class="row g-4">
+
+                <!-- GAME 1 -->
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="game-card">
+
+                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800"
+                             alt="Gaming setup">
+
+                        <div class="game-info">
+                            <h3>CYBER ARENA</h3>
+                            <p>Action | Multiplayer</p>
+                            <a href="#about" class="game-btn">EXPLORE</a>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- GAME 2 -->
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="game-card">
+
+                        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=800"
+                             alt="Gaming controller">
+
+                        <div class="game-info">
+                            <h3>PIXEL WARRIOR</h3>
+                            <p>Adventure | Action</p>
+                            <a href="#about" class="game-btn">EXPLORE</a>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- GAME 3 -->
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="game-card">
+
+                        <img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=800"
+                             alt="Gaming console">
+
+                        <div class="game-info">
+                            <h3>NEON RUSH</h3>
+                            <p>Racing | Adventure</p>
+                            <a href="#about" class="game-btn">EXPLORE</a>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CATEGORIES -->
+    <section class="categories-section" id="categories">
+
+        <div class="container">
+
+            <div class="section-heading">
+                <p>FIND YOUR PLAYSTYLE</p>
+                <h2>GAME <span>CATEGORIES</span></h2>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-6 col-md-3">
+                    <div class="category-card">
+                        <div class="category-icon">⚔️</div>
+                        <h4>ACTION</h4>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <div class="category-card">
+                        <div class="category-icon">🏎️</div>
+                        <h4>RACING</h4>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <div class="category-card">
+                        <div class="category-icon">🌌</div>
+                        <h4>ADVENTURE</h4>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <div class="category-card">
+                        <div class="category-icon">🎯</div>
+                        <h4>SHOOTING</h4>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+    <section class="about-section" id="about">
+
+        <div class="container text-center">
+
+            <p class="hero-tag">MORE THAN JUST GAMING</p>
+
+            <h2>WELCOME TO <span>NEON ZONE</span></h2>
+
+            <p>
+                NEON ZONE is your destination for discovering
+                exciting games, exploring different gaming
+                genres and entering futuristic virtual worlds.
+            </p>
+
+            <a href="#home" class="btn neon-btn">
+                BACK TO TOP
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <h3>NEON<span>ZONE</span></h3>
+
+        <p>LEVEL UP YOUR GAMING EXPERIENCE.</p>
+
+        <p class="copyright">
+            © 2026 NEON ZONE. All Rights Reserved.
+        </p>
+
+    </footer>
+
+</body>
+</html>
